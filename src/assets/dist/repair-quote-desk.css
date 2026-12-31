@@ -1,0 +1,65 @@
+/* Repair Quote Desk widget — no external requests, inherits site fonts. */
+.rqd-widget {
+  --rqd-ink: #0f2e3d;
+  --rqd-accent: #14707e;
+  --rqd-gold: #f2a03d;
+  max-width: 44rem;
+  margin: 0 auto;
+  color: inherit;
+}
+.rqd-widget .rqd-honest {
+  border-left: 4px solid var(--rqd-gold);
+  padding: 0.5rem 0.75rem;
+  background: rgba(242, 160, 61, 0.12);
+}
+.rqd-form { display: grid; gap: 0.35rem; margin: 1rem 0; }
+.rqd-form > label,
+.rqd-form legend { font-weight: 600; margin-top: 0.6rem; }
+.rqd-form fieldset { border: 1px solid #d1d5db; border-radius: 0.5rem; margin-top: 0.6rem; }
+.rqd-form input[type="date"],
+.rqd-form input[type="number"],
+.rqd-form input[type="text"],
+.rqd-form select,
+.rqd-form textarea {
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.5rem;
+  font: inherit;
+  background: #fff;
+  color: #111827;
+}
+.rqd-form > input,
+.rqd-form > select,
+.rqd-form > textarea { width: 100%; }
+.rqd-form input:focus,
+.rqd-form select:focus,
+.rqd-form textarea:focus {
+  outline: 2px solid var(--rqd-accent);
+  outline-offset: 1px;
+}
+.rqd-check-label { display: block; padding: 0.3rem 0; cursor: pointer; }
+.rqd-meta { display: block; font-size: 0.9em; opacity: 0.8; font-weight: 400; }
+.rqd-extra { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.rqd-qty-label input { width: 4.5rem; }
+.rqd-backup { display: block; margin-top: 0.8rem; }
+.rqd-errors { color: #b91c1c; white-space: pre-line; }
+.rqd-summary { white-space: pre-line; border: 1px solid #d1d5db; border-radius: 0.5rem; padding: 0.75rem; }
+.rqd-summary:empty { display: none; }
+.rqd-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.rqd-button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--rqd-accent);
+  background: var(--rqd-accent);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rqd-terms { font-size: 0.9em; opacity: 0.85; }
+@media print {
+  .rqd-actions, .rqd-form fieldset, .rqd-form > label, .rqd-form > input,
+  .rqd-form > select, .rqd-form > textarea { display: none; }
+}
