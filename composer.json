@@ -1,0 +1,35 @@
+{
+  "authors": [
+    {
+      "name": "George C Stead"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "georgecstead\\repairquotedesk\\": "src/"
+    }
+  },
+  "description": "Priced device repair enquiries for Craft CMS without Craft Commerce or repair-shop SaaS: device and exact model pricing with per-model overrides, multi-repair discount, diagnostic fee waived above a threshold, drop-off/mail-in/call-out fees, express turnaround, warranty, deposit/balance split and a WhatsApp/email/print enquiry. No payment taken, no repair booked, no visitor data stored.",
+  "extra": {
+    "changelogUrl": "https://raw.githubusercontent.com/georgecstead/craft-repair-quote-desk/main/CHANGELOG.md",
+    "class": "georgecstead\\repairquotedesk\\Plugin",
+    "description": "A repair quote desk for phone, laptop, tablet and console repair shops on Craft CMS \u2014 no Commerce and no monthly repair-shop SaaS needed. Device and exact-model pricing (model multiplier plus exact per-model price overrides), multiple repairs with a discount on each additional repair, diagnostic fee waived above your threshold, drop-off/mail-in/call-out fees, express surcharge with halved turnaround, per-repair warranty, deposit and balance split, lead time, blackout dates and a data-backup confirmation, sent as a WhatsApp/email/print enquiry. The shop confirms the fault and final price after inspection: no payment taken, no repair booked, no visitor data stored, no external requests.",
+    "developer": "George C Stead",
+    "documentationUrl": "https://github.com/georgecstead/craft-repair-quote-desk#readme",
+    "handle": "repair-quote-desk",
+    "name": "Repair Quote Desk"
+  },
+  "license": "proprietary",
+  "name": "georgecstead/craft-repair-quote-desk",
+  "require": {
+    "craftcms/cms": "^5.0.0",
+    "php": "^8.2"
+  },
+  "support": {
+    "docs": "https://github.com/georgecstead/craft-repair-quote-desk#readme",
+    "issues": "https://github.com/georgecstead/craft-repair-quote-desk/issues",
+    "source": "https://github.com/georgecstead/craft-repair-quote-desk"
+  },
+  "type": "craft-plugin",
+  "version": "1.0.0"
+}
