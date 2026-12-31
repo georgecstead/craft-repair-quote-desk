@@ -1,0 +1,135 @@
+<section class="rqd-widget" data-rqd-root
+         data-rqd-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+    <p class="rqd-honest">This form sends a repair enquiry only — no payment is taken
+        here and no repair is booked yet. {{ config.businessName }} confirms the
+        fault and final price after inspection.</p>
+
+    <form class="rqd-form" data-rqd-form novalidate>
+        <label for="{{ idPrefix }}-device">Device</label>
+        <select id="{{ idPrefix }}-device" name="deviceId">
+            {% for device in config.devices %}
+                <option value="{{ device.id }}">{{ device.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="{{ idPrefix }}-model">Exact model</label>
+        <select id="{{ idPrefix }}-model" name="modelId">
+            {% for model in config.devices[0].models %}
+                <option value="{{ model.id }}">{{ model.name }}</option>
+            {% endfor %}
+        </select>
+        <p class="rqd-meta">Repair prices depend on the exact model — the summary
+            shows how each price is worked out.</p>
+
+        <fieldset class="rqd-repairs">
+            <legend>Repairs needed</legend>
+            {% for repair in config.repairs %}
+                <div data-rqd-repair-wrap="{{ repair.id }}">
+                    <label class="rqd-check-label" for="{{ idPrefix }}-repair-{{ repair.id }}">
+                        <input id="{{ idPrefix }}-repair-{{ repair.id }}" type="checkbox"
+                               data-rqd-repair="{{ repair.id }}">
+                        {{ repair.name }} — from
+                        {{ config.currencySymbol }}{{ repair.basePrice|number_format(2) }}
+                        {% if repair.description|default('') %}
+                            <span class="rqd-meta">{{ repair.description }}</span>
+                        {% endif %}
+                    </label>
+                </div>
+            {% endfor %}
+            {% if config.multiRepairDiscountPercent > 0 %}
+                <p class="rqd-meta">Booking more than one repair? Each additional repair
+                    gets {{ config.multiRepairDiscountPercent }}% off.</p>
+            {% endif %}
+        </fieldset>
+
+        {% if config.extras %}
+            <fieldset class="rqd-extras">
+                <legend>Extras (optional)</legend>
+                {% for extra in config.extras %}
+                    <div class="rqd-extra">
+                        <label class="rqd-check-label" for="{{ idPrefix }}-extra-{{ extra.id }}">
+                            <input id="{{ idPrefix }}-extra-{{ extra.id }}" type="checkbox"
+                                   data-rqd-extra="{{ extra.id }}">
+                            {{ extra.name }} —
+                            {{ config.currencySymbol }}{{ extra.price|number_format(2) }}
+                            {% if extra.description|default('') %}
+                                <span class="rqd-meta">{{ extra.description }}</span>
+                            {% endif %}
+                        </label>
+                        <label class="rqd-qty-label" for="{{ idPrefix }}-extra-qty-{{ extra.id }}">
+                            <span>Qty</span>
+                            <input id="{{ idPrefix }}-extra-qty-{{ extra.id }}" type="number"
+                                   min="1" max="100" step="1" value="1" inputmode="numeric"
+                                   data-rqd-extra-qty="{{ extra.id }}"
+                                   aria-label="Quantity of {{ extra.name }}">
+                        </label>
+                    </div>
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        <fieldset class="rqd-modes">
+            <legend>How will we get the device?</legend>
+            <label class="rqd-check-label" for="{{ idPrefix }}-mode-dropoff">
+                <input id="{{ idPrefix }}-mode-dropoff" type="radio" name="serviceMode"
+                       value="dropoff" checked>
+                Drop-off at the shop (no fee)
+            </label>
+            <label class="rqd-check-label" for="{{ idPrefix }}-mode-mailin">
+                <input id="{{ idPrefix }}-mode-mailin" type="radio" name="serviceMode"
+                       value="mailin">
+                Mail-in ({{ config.currencySymbol }}{{ config.mailInFee|number_format(2) }})
+            </label>
+            <label class="rqd-check-label" for="{{ idPrefix }}-mode-callout">
+                <input id="{{ idPrefix }}-mode-callout" type="radio" name="serviceMode"
+                       value="callout">
+                Call-out ({{ config.currencySymbol }}{{ config.calloutFee|number_format(2) }})
+            </label>
+        </fieldset>
+
+        <label class="rqd-check-label" for="{{ idPrefix }}-express">
+            <input id="{{ idPrefix }}-express" name="express" type="checkbox">
+            Express service (+{{ config.expressSurchargePercent }}% on repairs,
+            turnaround halved)
+        </label>
+
+        <label for="{{ idPrefix }}-date">Preferred date</label>
+        <input id="{{ idPrefix }}-date" name="preferredDate" type="date"
+               value="{{ now|date_modify('+' ~ config.leadTimeDays ~ ' days')|date('Y-m-d') }}">
+
+        <label for="{{ idPrefix }}-name">Your name (optional)</label>
+        <input id="{{ idPrefix }}-name" name="visitorName" type="text"
+               maxlength="80" autocomplete="name">
+
+        <label for="{{ idPrefix }}-notes">What happened? (optional)</label>
+        <textarea id="{{ idPrefix }}-notes" name="notes" rows="3" maxlength="500"
+                  placeholder="Dropped it, liquid spill, error messages — anything we should know. Never write your passcode here."></textarea>
+
+        <label class="rqd-backup" for="{{ idPrefix }}-backup">
+            <input id="{{ idPrefix }}-backup" name="backupConfirmed" type="checkbox">
+            I confirm my data is backed up.
+            {% if config.backupText %}
+                <span class="rqd-meta">{{ config.backupText }}</span>
+            {% endif %}
+        </label>
+
+        <p class="rqd-errors" data-rqd-errors aria-live="polite"></p>
+        <p class="rqd-summary" data-rqd-summary aria-live="polite"></p>
+
+        <div class="rqd-actions">
+            {% if config.whatsappNumber %}
+                <a class="rqd-button" data-rqd-whatsapp target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+            {% endif %}
+            {% if config.contactEmail %}
+                <a class="rqd-button" data-rqd-email>Send enquiry by email</a>
+            {% endif %}
+            <button type="button" class="rqd-button" data-rqd-print>Print enquiry</button>
+        </div>
+    </form>
+
+    {% if config.termsText %}
+        <p class="rqd-terms">{{ config.termsText }}</p>
+    {% endif %}
+</section>

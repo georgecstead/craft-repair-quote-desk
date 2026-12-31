@@ -1,0 +1,188 @@
+{% import '_includes/forms' as forms %}
+
+<p>Repair Quote Desk builds priced repair <strong>enquiries</strong> only — it takes no
+payment and books no repair. Your shop confirms the fault and final price after
+inspection. No visitor data is stored.</p>
+
+{{ forms.textField({
+    label: 'Business name',
+    instructions: 'Shown on the widget and in the enquiry.',
+    name: 'businessName',
+    value: settings.businessName,
+    errors: settings.getErrors('businessName'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency symbol',
+    name: 'currencySymbol',
+    value: settings.currencySymbol,
+    size: 5,
+    errors: settings.getErrors('currencySymbol'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency code',
+    instructions: 'ISO 4217 code, e.g. USD, GBP, EUR.',
+    name: 'currencyCode',
+    value: settings.currencyCode,
+    size: 5,
+    errors: settings.getErrors('currencyCode'),
+}) }}
+
+{{ forms.textField({
+    label: 'WhatsApp number',
+    instructions: 'Optional. International format, e.g. +44 7700 900123. Leave blank to hide the WhatsApp button.',
+    name: 'whatsappNumber',
+    value: settings.whatsappNumber,
+    errors: settings.getErrors('whatsappNumber'),
+}) }}
+
+{{ forms.textField({
+    label: 'Contact email',
+    instructions: 'Optional. Enquiries are addressed here. Leave blank to hide the email button.',
+    name: 'contactEmail',
+    value: settings.contactEmail,
+    errors: settings.getErrors('contactEmail'),
+}) }}
+
+{{ forms.textField({
+    label: 'Lead time (days)',
+    instructions: 'Minimum notice before the preferred date. 0 = same-day allowed.',
+    name: 'leadTimeDays',
+    value: settings.leadTimeDays,
+    size: 5,
+    errors: settings.getErrors('leadTimeDays'),
+}) }}
+
+{{ forms.textField({
+    label: 'Diagnostic fee',
+    instructions: 'Charged when the repairs total is below the waiver threshold.',
+    name: 'diagnosticFee',
+    value: settings.diagnosticFee,
+    size: 8,
+    errors: settings.getErrors('diagnosticFee'),
+}) }}
+
+{{ forms.textField({
+    label: 'Diagnostic fee waived above',
+    instructions: 'Repairs-after-discount total at or above which the diagnostic fee is waived. 0 = never waived.',
+    name: 'diagnosticWaivedAbove',
+    value: settings.diagnosticWaivedAbove,
+    size: 8,
+    errors: settings.getErrors('diagnosticWaivedAbove'),
+}) }}
+
+{{ forms.textField({
+    label: 'Multi-repair discount percent',
+    instructions: 'Discount on each additional repair beyond the most expensive one.',
+    name: 'multiRepairDiscountPercent',
+    value: settings.multiRepairDiscountPercent,
+    size: 8,
+    errors: settings.getErrors('multiRepairDiscountPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Express surcharge percent',
+    instructions: 'Added to the repairs total for express service; turnaround is halved.',
+    name: 'expressSurchargePercent',
+    value: settings.expressSurchargePercent,
+    size: 8,
+    errors: settings.getErrors('expressSurchargePercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Mail-in fee',
+    name: 'mailInFee',
+    value: settings.mailInFee,
+    size: 8,
+    errors: settings.getErrors('mailInFee'),
+}) }}
+
+{{ forms.textField({
+    label: 'Call-out fee',
+    name: 'calloutFee',
+    value: settings.calloutFee,
+    size: 8,
+    errors: settings.getErrors('calloutFee'),
+}) }}
+
+{{ forms.textField({
+    label: 'Free call-out above',
+    instructions: 'Repairs-after-discount total at or above which call-out is free. 0 = never free.',
+    name: 'freeCalloutAbove',
+    value: settings.freeCalloutAbove,
+    size: 8,
+    errors: settings.getErrors('freeCalloutAbove'),
+}) }}
+
+{{ forms.textField({
+    label: 'Deposit percent',
+    instructions: 'Share of the total shown as the deposit payable to confirm. The plugin itself takes no payment.',
+    name: 'depositPercent',
+    value: settings.depositPercent,
+    size: 8,
+    errors: settings.getErrors('depositPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Tax percent',
+    instructions: '0 = prices already include tax / no tax line.',
+    name: 'taxPercent',
+    value: settings.taxPercent,
+    size: 8,
+    errors: settings.getErrors('taxPercent'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Devices and models (JSON)',
+    instructions: 'List of devices; each model has a price multiplier. Model ids must be unique across all devices. Example: [{"id":"phone","name":"Phone","models":[{"id":"iphone-13","name":"iPhone 13","multiplier":1}]}]',
+    name: 'devicesJson',
+    value: settings.devicesJson,
+    rows: 6,
+    errors: settings.getErrors('devicesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Repairs (JSON)',
+    instructions: 'Each repair: id, name, basePrice, turnaroundHours, warrantyMonths, deviceIds (empty = all devices) and optional priceOverrides of model id to exact price.',
+    name: 'repairsJson',
+    value: settings.repairsJson,
+    rows: 6,
+    errors: settings.getErrors('devicesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Extras (JSON)',
+    instructions: 'Optional add-ons with a flat price, e.g. screen protector, case, loan phone.',
+    name: 'extrasJson',
+    value: settings.extrasJson,
+    rows: 6,
+    errors: settings.getErrors('devicesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Blackout dates (JSON)',
+    instructions: 'Closed dates no preferred date may fall on, e.g. ["2026-12-25","2026-12-26"].',
+    name: 'blackoutDatesJson',
+    value: settings.blackoutDatesJson,
+    rows: 6,
+    errors: settings.getErrors('devicesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Backup wording',
+    instructions: 'Shown beside the data-backup confirmation checkbox.',
+    name: 'backupText',
+    value: settings.backupText,
+    rows: 6,
+    errors: settings.getErrors('devicesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Terms wording',
+    instructions: 'Shown under the widget.',
+    name: 'termsText',
+    value: settings.termsText,
+    rows: 6,
+    errors: settings.getErrors('devicesJson'),
+}) }}
